@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Info</title>
+</head>
+<body>
+  <h2>Student Information Checker</h2>
+
+  <label>First Name: <input type="text" id="fname"></label><br>
+  <label>Middle Name: <input type="text" id="mname"></label><br>
+  <label>Last Name: <input type="text" id="lname"></label><br>
+  <label>Age: <input type="number" id="age"></label><br>
+  <label>Are you a student?
+    <select id="isStudent">
+      <option value="true">Yes</option>
+      <option value="false">No</option>
+    </select>
+  </label><br>
+  <label>Grade Level (1–12): <input type="number" id="grade"></label><br><br>
+
+  <button onclick="checkInfo()">Check Info</button>
+
+  <h3>Result:</h3>
+  <pre id="result"></pre>
+
+  <script>
+    function checkInfo() {
+      const fname = document.getElementById("fname").value;
+      const mname = document.getElementById("mname").value;
+      const lname = document.getElementById("lname").value;
+      const age = parseInt(document.getElementById("age").value);
+      const isStudent = document.getElementById("isStudent").value === "true";
+      const grade = parseInt(document.getElementById("grade").value);
+
+      let result = "----- Student Info -----\n";
+      result += "Name: " + lname + ", " + fname + " " + mname + "\n";
+      result += "Age: " + age + " (" + (age < 18 ? "Minor" : "Adult") + ")\n";
+
+      if (isStudent) {
+        if (grade >= 1 && grade <= 6) {
+          result += "Level: Elementary (Grade " + grade + ")\n";
+        } else if (grade >= 7 && grade <= 10) {
+          result += "Level: Junior High (Grade " + grade + ")\n";
+        } else if (grade >= 11 && grade <= 12) {
+          result += "Level: Senior High (Grade " + grade + ")\n";
+        } else {
+          result += "Invalid grade level!\n";
+        }
+      } else {
+        result += "Status: Mag-enroll ka muna!\n";
+      }
+
+      document.getElementById("result").textContent = result;
+    }
+  </script>
+</body>
+</html>
